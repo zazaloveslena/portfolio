@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portfólio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef5fc; --surface:#ffffff; --sky:#d4e6f7; --mist:#b9d6f0; --accent:#7fb2e0;
+  --ink:#2f4d6f; --ink-soft:#587493; --line:#c9dcef;
+  --serif:'Fraunces',Georgia,serif; --sans:'Figtree',system-ui,sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#14202e;--surface:#1c2c3f;--sky:#233851;--mist:#2f4b6c;--accent:#7fb2e0;--ink:#e3eefa;--ink-soft:#a5bbd3;--line:#2c4260;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#14202e;--surface:#1c2c3f;--sky:#233851;--mist:#2f4b6c;--accent:#7fb2e0;--ink:#e3eefa;--ink-soft:#a5bbd3;--line:#2c4260;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1.0625rem;line-height:1.65;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 clamp(1.25rem,5vw,2.5rem)}
+
+header.top{display:flex;justify-content:space-between;align-items:center;padding:1.5rem 0;position:relative;z-index:2}
+.logo{font-family:var(--serif);font-size:1.25rem;font-weight:600;text-decoration:none}
+nav{display:flex;gap:clamp(1rem,3vw,2rem)}
+nav a{text-decoration:none;color:var(--ink-soft);font-weight:500}
+nav a:hover{color:var(--ink)}
+
+/* hero */
+.hero{position:relative;padding:clamp(3rem,9vw,7rem) 0 clamp(4rem,10vw,8rem)}
+.blob{position:absolute;border-radius:50%;z-index:0;animation:drift 14s ease-in-out infinite alternate}
+.b1{width:min(52vw,460px);aspect-ratio:1;background:var(--sky);right:-8%;top:-4%}
+.b2{width:min(30vw,260px);aspect-ratio:1;background:var(--mist);right:18%;top:38%;animation-delay:-5s}
+.b3{width:min(14vw,120px);aspect-ratio:1;background:var(--accent);right:6%;top:62%;animation-delay:-9s;opacity:.85}
+@keyframes drift{to{transform:translate(-14px,18px) scale(1.04)}}
+.hero .wrap{position:relative;z-index:1}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,7.2vw,5.4rem);line-height:1.04;letter-spacing:-.02em;max-width:13ch}
+.hero p{max-width:46ch;margin-top:1.5rem;color:var(--ink-soft);font-size:1.15rem}
+
+section{padding:clamp(3rem,7vw,5.5rem) 0}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,4vw,2.8rem);letter-spacing:-.01em;margin-bottom:2.2rem}
+
+/* projetos: a descrição abre ao lado da imagem no hover */
+.works{display:grid;gap:1.4rem}
+.work{display:grid;grid-template-columns:1fr 0fr;height:340px;background:var(--surface);border:1px solid var(--line);overflow:hidden;border-radius:2.2rem 2.2rem 2.2rem .6rem;transition:grid-template-columns .55s cubic-bezier(.4,0,.2,1)}
+.work:nth-child(even){border-radius:.6rem 2.2rem 2.2rem 2.2rem}
+.work:hover,.work:focus-within{grid-template-columns:1.25fr 1fr}
+.img{position:relative;min-width:0;background:var(--sky);overflow:hidden}
+.img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.img figcaption{position:absolute;left:1.1rem;bottom:1.1rem;background:var(--surface);color:var(--ink);padding:.35rem .9rem;border-radius:999px;font-weight:600;font-size:.95rem;z-index:2}
+.desc{min-width:0;overflow:hidden;opacity:0;transition:opacity .35s ease}
+.work:hover .desc,.work:focus-within .desc{opacity:1;transition-delay:.18s}
+.desc-in{min-width:300px;height:100%;padding:2rem 2rem 2rem 2.2rem;display:flex;flex-direction:column;justify-content:center}
+.desc h3{font-family:var(--serif);font-weight:600;font-size:1.5rem;line-height:1.2}
+.desc p{color:var(--ink-soft);margin-top:.7rem;font-size:1rem}
+.desc small{margin-top:1rem;color:var(--accent);font-weight:600}
+
+/* imagens de exemplo (apague o div .ph e use <img src="sua-imagem.jpg" alt="...">) */
+.ph{position:absolute;inset:0}
+.ph.p1{background:linear-gradient(135deg,var(--sky),var(--mist))}
+.ph.p1::before{content:"";position:absolute;left:12%;top:16%;width:46%;height:68%;background:var(--surface);border-radius:1.2rem;box-shadow:0 10px 30px rgba(80,130,190,.2)}
+.ph.p1::after{content:"";position:absolute;right:12%;bottom:18%;width:26%;aspect-ratio:1;background:var(--accent);border-radius:50%}
+.ph.p2{background:var(--mist)}
+.ph.p2::before{content:"";position:absolute;inset:20% 24%;border:12px solid var(--surface);border-radius:50% 50% 50% 8%}
+.ph.p3{background:linear-gradient(160deg,var(--accent),var(--sky))}
+.ph.p3::before{content:"";position:absolute;left:14%;right:14%;top:30%;height:16px;border-radius:9px;background:var(--surface);box-shadow:0 38px 0 var(--surface),0 76px 0 var(--mist)}
+.ph.p4{background:var(--sky)}
+.ph.p4::before{content:"";position:absolute;left:18%;top:20%;width:36%;aspect-ratio:1;border-radius:50%;background:var(--accent)}
+.ph.p4::after{content:"";position:absolute;right:16%;bottom:18%;width:40%;height:46%;border-radius:1.4rem;background:var(--surface)}
+
+/* sobre */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,5rem);align-items:start}
+.about p+p{margin-top:1rem}
+.about p{color:var(--ink-soft);max-width:52ch}
+.skills{display:flex;flex-wrap:wrap;gap:.6rem}
+.skills span{background:var(--sky);padding:.5rem 1.05rem;border-radius:999px;font-weight:500;font-size:.98rem}
+.skills span:nth-child(3n){background:var(--mist)}
+.skills span:nth-child(4n){background:var(--surface);border:1px solid var(--line)}
+.tools{margin-top:1.6rem;color:var(--ink-soft)}
+footer{padding:2.5rem 0 3rem;color:var(--ink-soft);font-size:.95rem}
+.contact-line{display:flex;flex-wrap:wrap;gap:.8rem 2rem;margin-bottom:1.2rem}
+.contact-line a{display:inline-flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--ink);font-weight:500}
+.contact-line a:hover{color:var(--accent)}
+.contact-line .ic{display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--sky)}
+.contact-line svg{width:1.15rem;height:1.15rem}
+
+
+/* celular e telas sem mouse: descrição sempre visível, abaixo da imagem */
+@media (max-width:760px),(hover:none){
+  .work,.work:hover,.work:focus-within{grid-template-columns:1fr;height:auto}
+  .img{height:230px}
+  .desc{opacity:1}
+  .desc-in{min-width:0;padding:1.4rem 1.5rem 1.7rem}
+}
+@media (max-width:760px){
+  .about{grid-template-columns:1fr}
+  .b1{right:-30%}.b2{right:2%;top:46%}.b3{right:30%;top:74%}
+}
+@media (prefers-reduced-motion:reduce){.blob{animation:none}.work,.desc{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="#inicio">Zai (João Gabriel Souza Ugioni)</a>
+    <nav aria-label="Principal">
+      <a href="#projetos">Projetos</a><a href="#sobre">Sobre</a>
+    </nav>
+  </header>
+</div>
+
+<main>
+<div class="hero" id="inicio">
+  <div class="blob b1" aria-hidden="true"></div>
+  <div class="blob b2" aria-hidden="true"></div>
+  <div class="blob b3" aria-hidden="true"></div>
+  <div class="wrap">
+    <h1>Portfólio</h1>
+    <p>Sou de Curitiba, curso Design na FAE e tenho experiência com um mercado informal de artes!</p>
+  </div>
+</div>
+
+<section id="projetos">
+  <div class="wrap">
+    <h2>Projetos recentes</h2>
+    <div class="works">
+
+      <article class="work" tabindex="0">
+        <figure class="img">
+          <div class="ph p1"></div>
+          <img src="arraia.png" alt="Arraia de papelão feita com papel machê" onerror="this.remove()">
+          <figcaption>Projeto 1</figcaption>
+        </figure>
+        <div class="desc"><div class="desc-in">
+          <h3>Arraia de Papelão</h3>
+          <p>Um projeto acadêmico feito com foco no upcycling, onde eu fiz uma arraia com papelão e papel machê.</p>
+          <small>Projeto Acadêmico · 2026</small>
+        </div></div>
+      </article>
+
+      <article class="work" tabindex="0">
+        <figure class="img">
+          <div class="ph p2"></div>
+          <img src="skins.png" alt="Skins de Minecraft feitas por encomenda" onerror="this.remove()">
+          <figcaption>Projeto 2</figcaption>
+        </figure>
+        <div class="desc"><div class="desc-in">
+          <h3>Skins de Minecraft - Comissão</h3>
+          <p>Não é um único projeto, consiste em encomendas de skins pro jogo Minecraft, que define a aparência do personagem no jogo.</p>
+          <small>Ilustração (Pixel Art) · 2025-2026</small>
+        </div></div>
+      </article>
+
+      <article class="work" tabindex="0">
+        <figure class="img">
+          <div class="ph p3"></div>
+          <img src="cbm.png" alt="Identidade visual do torneio CBM" onerror="this.remove()">
+          <figcaption>Projeto 3</figcaption>
+        </figure>
+        <div class="desc"><div class="desc-in">
+          <h3>CBM - Identidade Visual</h3>
+          <p>Um torneio do jogo Minecraft na modalidade de Speedrun, fui responsável por toda a parte de identidade visual do campeonato.</p>
+          <small>Identidade Visual · 2026</small>
+        </div></div>
+      </article>
+
+      <article class="work" tabindex="0">
+        <figure class="img">
+          <div class="ph p4"></div>
+          <img src="thumb.png" alt="Miniaturas de vídeos do YouTube" onerror="this.remove()">
+          <figcaption>Projeto 4</figcaption>
+        </figure>
+        <div class="desc"><div class="desc-in">
+          <h3>Thumbnails do Youtube - Comissão</h3>
+          <p>Desde 2022, faço miniaturas para vídeos do Youtube por encomenda para diversos tipos de conteúdo.</p>
+          <small>Arte digital · 2021-2026</small>
+        </div></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="sobre">
+  <div class="wrap about">
+    <div>
+      <h2>Um pouco sobre mim</h2>
+      <p>Sempre tive paixão por fazer artes criativas e digitais desde 2021. Desde então, estou me esforçando e procurando por maneiras para melhorar!</p>
+      <p>Costumo fazer algumas peças de artes digitais por encomenda como as mostradas nos projetos acima, recebo pedidos pelo X (antigo Twitter) e ja trabalhei em alguns campeonatos na área de jogos digitais como criadora da identidade visual.</p>
+    </div>
+    <div>
+      <p class="tools">Ferramentas com experiência: Blockbench, Photoshop, SONY Vegas.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+  <div class="contact-line">
+    <a href="tel:+5541995248069"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>+55 (41) 99524-8069</a>
+    <a href="https://x.com/zaii1912" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>@zaii1912</a>
+  </div>
+  <p>© 2026 Zai. Curitiba - PR, Brasil.</p>
+</div></footer>
+</body>
+</html>
